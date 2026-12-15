@@ -31,7 +31,7 @@ function RfpBadge({row}:{row:Row}) {
   const {state}=useCRM()
   if (!row.rfp) return null
   const dates=runningProcess(state,row.id,"rfp_response")?.rfp
-  const next=dates?[dates.question_deadline,dates.submission_deadline,dates.presentation_date].filter(part=>part&&part>=today()).sort()[0]:undefined
+  const next=dates?[dates.question_deadline,dates.submission_deadline,dates.presentation_date].filter(part=>part&&part>=today()).sort(compare)[0]:undefined
   return <Badge>RFP{next?" · "+displayDate(next):""}</Badge>
 }
 function sortOpp(state:State,a:Row,b:Row) {

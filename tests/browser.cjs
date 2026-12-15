@@ -14,7 +14,7 @@ const paid=[]
 const fixture=http.createServer((request,response)=>{
   const url=new URL(request.url,"http://127.0.0.1:"+fixturePort)
   response.setHeader("Content-Type","application/json")
-  if(url.pathname.endsWith("/search")){
+  if(url.pathname.endsWith("/search/")){
     response.end(JSON.stringify({data:[
       {uuid:"fixture-a",name:"Microsoft",website:"microsoft.com",company_status:"Public",product_category:"Software"},
       {uuid:"fixture-b",name:"Microsoft unrelated",website:"unrelated.example",company_status:"Private"},

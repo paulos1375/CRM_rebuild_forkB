@@ -47,7 +47,10 @@ const choice = <T extends string>(values:Values,key:string,options:readonly T[])
 }
 const getEmail = (values:Values,key:string,required=false) => {
   const value = getText(values,key,320,required)
-  requireRule(!value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value),label(key)+" needs a valid email address.")
+  const [account,host,...extra]=value.split("@")
+  const segments=host?.split(".")||[]
+  const valid=Boolean(account && segments.length>1 && segments.every(Boolean) && !extra.length && !/\s/.test(value))
+  requireRule(!value || valid,label(key)+" needs a valid email address.")
   return value
 }
 export function event(actor:string,type:string,detail:string,at:string,process?:string):Entry {

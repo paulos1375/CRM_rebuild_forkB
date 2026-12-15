@@ -84,7 +84,7 @@ export function AktaLookup({id,close}:{id:string;close:()=>void}) {
     {busy&&<p role="status">{selected?"Fetching AKTA profile…":"Searching akta.pro…"}</p>}
     {result&&<><p>{result.used} of {result.limit} credits used this month. A profile uses about 9.5 credits.</p>
       {result.candidates.length?<fieldset className="akta-candidates"><legend>{result.domain&&!result.exact?"No exact website match. Is one of these the company?":"Is this the company?"}</legend>
-        {result.candidates.map(item=><label key={item.id}><input type="radio" name="akta-candidate" checked={selected===item.proof} onChange={()=>setSelected(item.proof)}/>
+        {result.candidates.map((item,index)=><label htmlFor={"akta-option-"+index} key={item.id}><input id={"akta-option-"+index} type="radio" name="akta-candidate" aria-label={item.name} checked={selected===item.proof} onChange={()=>setSelected(item.proof)}/>
           <span><strong>{item.name}</strong><small>{[item.website,item.category,item.status].filter(Boolean).join(" · ")}</small></span></label>)}
       </fieldset>:<p>akta.pro has no information on this company.</p>}</>}
     {error&&<p className="error" role="alert">{error}</p>}

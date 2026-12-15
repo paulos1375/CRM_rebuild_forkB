@@ -115,7 +115,7 @@ export const domain = (website?:string) => {
 }
 export const visible = (items:Row[], archived = false) => items.filter(item=>item.archived === archived)
 export const nameKey = (name:string) => name.trim().toLowerCase()
-export const nextDate = (process:Process) => process.tasks.filter(task=>task.status === "open").map(task=>task.due_date).sort()[0]
+export const nextDate = (process:Process) => process.tasks.filter(task=>task.status === "open").map(task=>task.due_date).sort((a,b)=>a.localeCompare(b))[0]
 export function employeeScore(state:State, employee:Row, requirements:Requirement[]) {
   const levels = employee.levels || {}
   const skills = requirements.filter(item=>state.items.find(value=>value.id===item.item)?.kind==="skill")

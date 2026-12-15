@@ -19,7 +19,8 @@ export function companySize(input:unknown) {
 }
 export function countryName(input:unknown) {
   const code=text(input).toUpperCase()
-  return iso.getName(code,"en")?.replace(/\s+\(the\)$/i,"")||""
+  const name=iso.getName(code,"en")||""
+  return name.toLowerCase().endsWith("(the)")?name.slice(0,-5).trimEnd():name
 }
 export function readSections(value:unknown) {
   const data=object(value)

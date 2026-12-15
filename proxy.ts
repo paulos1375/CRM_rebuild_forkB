@@ -17,7 +17,9 @@ export function proxy(request:NextRequest) {
   if (!["GET","HEAD","OPTIONS"].includes(request.method)) {
     const origin=request.headers.get("origin")
     const host=request.headers.get("host")
-    if (!origin || !host || !["http://"+host,"https://"+host].includes(origin)) {
+    const source=origin && URL.canParse(origin)?new URL(origin):null
+    const scheme=process.env.VERCEL?"https:":request.nextUrl.protocol
+    if (!source || source.origin!==origin || source.host!==host || source.protocol!==scheme) {
       return new NextResponse("This action must originate from the CRM.",{status:403})
     }
   }

@@ -33,7 +33,7 @@ const titleOf=(area:string)=>nav.find(item=>item[0]===area)?.[1]||"Opportunities
 const remembered=new Set(nav.filter(([value])=>value!=="settings").map(([value])=>value))
 const queryKeys=new Set(["view","owner","stage","priority","relationship","attention","sort","dir","archived","rfp","status","kind","lead","staffing","overdue","escalated","type","assignee","item","level","tab"])
 function locationOf(href:string):Location {
-  const url=new URL(href,"http://crm.invalid")
+  const url=new URL(href,"https://crm.invalid")
   const [area="opportunities",id=""]=url.pathname.split("/").filter(Boolean)
   return {area,id,query:Object.fromEntries(url.searchParams)}
 }

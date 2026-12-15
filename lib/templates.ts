@@ -60,7 +60,10 @@ export function buildTasks(type:ProcessType,start:string,floor:string,owner:stri
     const from = item.from==="question"?rfp?.question_deadline:item.from==="submission"?rfp?.submission_deadline:
       item.from==="presentation"?rfp?.presentation_date:start
     let due = plusDays(from || start,item.offset)
-    if (item.from==="decision" && rfp?.question_round) due = [due,plusDays(rfp.question_deadline,-2)].sort()[0]
+    if (item.from==="decision" && rfp?.question_round) {
+      const earlier=plusDays(rfp.question_deadline,-2)
+      if (earlier<due) due=earlier
+    }
     if (rfp && due < floor) due = floor
     return {
       id:crypto.randomUUID(),key:item.key,title:item.title,stage:item.stage,due_date:due,description:"",
